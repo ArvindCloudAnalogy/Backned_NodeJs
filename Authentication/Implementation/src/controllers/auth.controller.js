@@ -19,7 +19,7 @@ async function registerUser(req, res) {
         }
     )
     const token = jwt.sign({
-        _id: user._id
+        id: user._id
     }, process.env.JWT_SECRET)
 
     res.cookie("token", token)
@@ -32,7 +32,10 @@ async function registerUser(req, res) {
 
 
 }
-
+async function login(req,res) {
+    
+    
+}
 
 
 module.exports = { registerUser }
