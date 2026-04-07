@@ -1,6 +1,7 @@
 const userModel = require('../module/user.model')
 const jwt = require("jsonwebtoken");
 const bcrypt = require("bcryptjs");
+const { log } = require('console');
 
 async function registerUser(req, res) {
     const { username, email, password } = req.body;
@@ -56,19 +57,16 @@ async function login(req, res) {
     
         }
 
-    if (user.password !== password) {
-        return res.status(401).json({
-            message: "Invalid credentials"
-        });
-    }
+   
 
    
     const token = jwt.sign(
         { id: user._id },
         process.env.JWT_SECRET
     );
-
-    res.cookie("token", token);
+// res.json(token);
+    res.cookie("token", token, { httpOnly: true });
+res.status(200).json({ message: "Login successful", token });
 
     res.status(200).json({
         message: "Login successful",
