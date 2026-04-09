@@ -5,7 +5,8 @@ require('dotenv').config();
 
 async function protect(req, res, next)  {
   try {
-    const token = req.cookies?.token;
+    const token = req.coo
+    oken;
 
     if (!token) {
       return res.status(401).json({ message: 'Not authorized' });
