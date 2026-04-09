@@ -1,4 +1,4 @@
-const Todo = require('../module/todo.model');
+const {Todo} = require('../model/todo.model');
 
 
 const addTodo = async (req, res) => {
