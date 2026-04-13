@@ -5,7 +5,7 @@ const app: Application = express();
 app.use(express.json());
 
 app.get("/", (req, res) => {
-  res.send("App working with TypeScript 🚀");
+  res.send("App working with TS 🚀");
 });
 
 export default app;
